@@ -9,10 +9,17 @@ import type { CommentContentType } from '@hezo/shared';
  * them. The discriminator is `CommentData["content_type"]`.
  */
 
-export interface TextContent {
+export interface TextContentObject {
 	/** Body text. Server inserts this as the markdown body. */
 	text?: string;
 }
+
+/**
+ * Text comments are stored as either a raw string (web composer path —
+ * `content: commentText`) or `{text}` (agent / seed path). Renderer narrows
+ * the union at use time.
+ */
+export type TextContent = string | TextContentObject;
 
 export interface OptionsContent {
 	prompt?: string;
